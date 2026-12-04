@@ -746,6 +746,7 @@ footer.sticky-bottom {
           background-color: var(--global-theme-color);
           margin-bottom: 0.5rem;
           color: var(--global-card-bg-color) !important;
+          white-space: normal;
 
           a {
             color: white;
@@ -791,6 +792,11 @@ footer.sticky-bottom {
             border-bottom: 1px dashed var(--global-text-color);
           }
         }
+      }
+
+      .periodical.presentation-notes {
+        font-size: 0.875em;
+        line-height: 1.5;
       }
 
       .links {
