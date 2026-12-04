@@ -63,6 +63,9 @@ ninja.data = [{
           section: "News",},{id: "news-our-paper-check-please-verifiably-fair-clustering-was-accepted-to-the-3rd-workshop-on-social-choice-and-learning-algorithms-at-ijcai-2026",
           title: 'Our paper Check, Please: Verifiably Fair Clustering was accepted to the 3rd Workshop...',
           description: "",
+          section: "News",},{id: "news-our-paper-check-please-verifiably-fair-clustering-was-accepted-to-aaai-2027",
+          title: 'Our paper Check, Please: Verifiably Fair Clustering was accepted to AAAI 2027.',
+          description: "",
           section: "News",},{
         id: 'social-email',
         title: 'email',
