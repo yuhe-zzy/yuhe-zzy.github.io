@@ -3,22 +3,22 @@ const ninja = document.querySelector('ninja-keys');
 
 // add the home and posts menu items
 ninja.data = [{
-    id: "nav-about",
-    title: "ABOUT",
+    id: "nav-bio",
+    title: "Bio",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-papers",
-          title: "PAPERS",
-          description: "Google Scholar  (αβ)indicates alphabetical author order. * indicates equal contribution.",
+  },{id: "nav-publications",
+          title: "Publications",
+          description: "Conference papers and working papers by Yu He.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/papers/";
           },
-        },{id: "nav-cv",
-          title: "CV",
-          description: "",
+        },{id: "nav-curriculum-vitae",
+          title: "Curriculum Vitae",
+          description: "Yu He&#39;s education, research experience, honors, and awards.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
@@ -54,8 +54,8 @@ ninja.data = [{
           section: "News",},{id: "news-our-paper-how-sampling-shapes-llm-alignment-from-one-shot-optima-to-iterative-dynamics-was-selected-as-a-highlight-at-the-symposium-on-foundations-of-responsible-computing-forc-2026",
           title: 'Our paper How Sampling Shapes LLM Alignment: From One-Shot Optima to Iterative Dynamics...',
           description: "",
-          section: "News",},{id: "news-our-paper-the-complexity-of-tullock-contests-is-accepted-by-ec-2026",
-          title: 'Our paper The Complexity of Tullock Contests is accepted by EC 2026.',
+          section: "News",},{id: "news-our-paper-the-complexity-of-tullock-contests-was-accepted-to-ec-2026",
+          title: 'Our paper The Complexity of Tullock Contests was accepted to EC 2026.',
           description: "",
           section: "News",},{id: "news-i-will-attend-forc-at-harvard-from-june-3-5-and-esif-at-cornell-from-june-16-17",
           title: 'I will attend FORC at Harvard from June 3-5 and ESIF at Cornell...',
@@ -78,14 +78,14 @@ ninja.data = [{
         title: 'GitHub',
         section: 'Socials',
         handler: () => {
-          window.open("https://github.com/1653133307", "_blank");
+          window.open("https://github.com/yuhe-zzy", "_blank");
         },
       },{
         id: 'social-orcid',
         title: 'ORCID',
         section: 'Socials',
         handler: () => {
-          window.open("https://orcid.org/0009000311831838", "_blank");
+          window.open("https://orcid.org/0009-0003-1183-1838", "_blank");
         },
       },{
         id: 'social-scholar',
