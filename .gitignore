@@ -1,4 +1,8 @@
 _site
+.wrangler/
+.dev.vars*
+.env
+.env.*
 .bundle
 .sass-cache
 .jekyll-cache

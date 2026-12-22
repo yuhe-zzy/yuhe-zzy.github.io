@@ -201,6 +201,24 @@
       session.destroy();
     }
   }
+  async function askCloud(endpoint, question, paper, previous, signal) {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      redirect: "error",
+      signal: AbortSignal.any([signal, AbortSignal.timeout(24000)]),
+      body: JSON.stringify({ question, paper, previous: previous?.cloud ? previous.question : "" }),
+    });
+    if (response.status === 429) return { limited: true };
+    if (!response.ok) return null;
+    const { answer, sources } = await response.json();
+    if (typeof answer !== "string" || !answer.trim() || !Array.isArray(sources)) return null;
+    const cited = sources.map((slug) => papers.find((p) => p.slug === slug));
+    if (cited.some((p) => !p || (paper && p.slug !== paper))) return null;
+    return { answer, cited };
+  }
   function assistant() {
     const form = byId("assistant"),
       scope = byId("scope"),
@@ -209,6 +227,9 @@
     const thread = byId("thread"),
       prompts = byId("prompts");
     const storage = "yu-he-notebook";
+    const cloud = byId("cloud");
+    const mode = byId("mode");
+    let activeRequest, limitedDay;
     let notes = [],
       history = [],
       pending = 0;
@@ -264,13 +285,30 @@
       }
     }
     function reset() {
+      activeRequest?.abort();
       pending++;
+      mode.textContent = cloud?.checked ? "Cloud AI" : "On-device semantic search";
       thread.replaceChildren();
       status.textContent = "";
       input.value = "";
       form.querySelector("[type=submit]").disabled = false;
       history = [];
       suggest(papers.find((p) => p.slug === scope.value));
+    }
+    if (cloud) {
+      try {
+        cloud.checked = localStorage.getItem("yu-he-cloud") !== "off";
+      } catch {
+        cloud.checked = false;
+      }
+      cloud.onchange = () => {
+        const draft = input.value;
+        reset();
+        input.value = draft;
+        try {
+          localStorage.setItem("yu-he-cloud", cloud.checked ? "on" : "off");
+        } catch {}
+      };
     }
     scope.onchange = () => {
       reset();
@@ -289,17 +327,35 @@
     form.onsubmit = async (event) => {
       event.preventDefault();
       const question = input.value.trim();
-      if (!question) return;
       const submit = form.querySelector("[type=submit]");
+      if (!question || submit.disabled) return;
       submit.disabled = true;
       const turn = ++pending;
-      status.textContent = encoder ? "Finding relevant passages…" : "Loading the local language model (8 MB)…";
       const previous = history[0];
       try {
-        const matches = await retrieve(question, scope.value, previous);
+        const today = new Date().toISOString().slice(0, 10);
+        let reply;
+        if (cloud?.checked && limitedDay !== today) {
+          status.textContent = "Checking the research notes with cloud AI…";
+          activeRequest = new AbortController();
+          reply = await askCloud(cloud.dataset.endpoint, question, scope.value, previous, activeRequest.signal).catch(() => null);
+          if (turn !== pending) return;
+          if (reply?.limited) {
+            limitedDay = today;
+            reply = null;
+          }
+        }
+        if (!reply) status.textContent = "Finding relevant passages on this device…";
+        const matches = reply ? [] : await retrieve(question, scope.value, previous);
+        if (turn !== pending) return;
         let answer,
           sources = [];
-        if (
+        if (reply) {
+          answer = reply.answer;
+          sources = reply.cited.map((p) => link(p.label + " ↗", p.path));
+          if (reply.cited.length) sources.push(link("Visual intro", reply.cited[0].intro));
+          else sources.push(link("Research", "/#research"));
+        } else if (
           !scope.value &&
           /what (does yu he study|do you study|are (yu he.s|your|his) research interests)|research (areas|overview)|who is yu he/i.test(question)
         ) {
@@ -309,11 +365,12 @@
         } else if (matches.length) {
           const best = matches[0];
           const generated = await generate(question, matches, previous).catch(() => null);
+          if (turn !== pending) return;
           const compare = !scope.value && /compare|difference between|relate|connection between/i.test(question);
           const second = compare ? matches.find((c) => c.p !== best.p) : null;
           const chosen = generated ? matches : second ? [best, second] : [best];
           answer = generated || chosen.map((c) => c.text).join("\n\n");
-          byId("mode").textContent = generated
+          mode.textContent = generated
             ? "On-device generated answer"
             : (await encoder)
               ? "On-device semantic search · research notes"
@@ -329,6 +386,10 @@
           sources = [link("Browse papers", "/papers/")];
         }
         if (turn !== pending) return;
+        if (reply) mode.textContent = "Cloud AI";
+        else if (cloud?.checked) {
+          mode.textContent = limitedDay === today ? "Daily limit reached · On-device answers" : "Cloud unavailable · On-device answer";
+        }
         const record = { question, answer, sources: sources.map((a) => a.href) };
         const card = el("article", "", "reply");
         const save = action("Save to notebook", () => {
@@ -341,7 +402,7 @@
         links.append(...sources, save);
         card.append(el("strong", question), el("p", answer), links);
         thread.prepend(card);
-        history.unshift({ question, p: matches[0]?.p });
+        history.unshift({ question, p: reply?.cited[0] || matches[0]?.p, cloud: Boolean(reply) });
         suggest(papers.find((p) => p.slug === scope.value) || matches[0]?.p);
         input.value = "";
         status.textContent = "";

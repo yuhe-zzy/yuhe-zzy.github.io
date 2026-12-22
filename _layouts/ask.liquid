@@ -13,6 +13,15 @@ layout: academic
     </select>
     <label class="s-kicker" for="question">Your question</label>
     <textarea id="question" rows="3" maxlength="600" required placeholder="What happens when people disagree about the best answer?"></textarea>
+    {% if page.cloud_endpoint != blank %}
+      <div class="cloud-setting">
+        <label><input id="cloud" type="checkbox" data-endpoint="{{ page.cloud_endpoint | escape }}" checked> Cloud AI</label>
+        <p class="fine">
+          Cloud mode sends your question, the previous cloud question and the selected paper ID to OpenAI via Cloudflare. Saved notes stay on this
+          device.
+        </p>
+      </div>
+    {% endif %}
     <div class="actions">
       <button class="primary" type="submit"><i aria-hidden="true">&#xeb1e;</i> Ask</button>
       <button class="text-action" type="button" id="forget">Clear conversation</button>
@@ -22,7 +31,8 @@ layout: academic
   <div id="thread" aria-live="polite"></div>
   <div id="prompts"></div>
   <p class="fine">
-    Questions stay in this browser. Replies use paper summaries and research notes, and can be incomplete. Verify claims in the linked papers.
+    {% if page.cloud_endpoint == blank %}Questions stay in this browser.{% endif %}
+    Replies use paper summaries and research notes, and can be incomplete. Verify claims in the linked papers.
   </p>
   <div class="share">
     <a href="{{ '/explore/' | relative_url }}"><i aria-hidden="true">&#xeb17;</i> Reading route</a>

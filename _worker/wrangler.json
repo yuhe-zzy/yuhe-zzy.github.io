@@ -1,0 +1,20 @@
+{
+  "name": "yu-he-research",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": {
+    "SITE_ORIGIN": "https://yuhe-zzy.github.io",
+    "MODEL": "gpt-5.4-mini",
+    "REASONING": "medium",
+    "MAX_OUTPUT_TOKENS": 1200,
+    "DAILY_TOTAL": 100,
+    "DAILY_PER_IP": 10
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "QUOTA", "class_name": "DailyQuota" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DailyQuota"] }]
+}

@@ -1308,6 +1308,22 @@ textarea {
   min-height: 7rem;
   display: block;
 }
+.cloud-setting {
+  margin-bottom: 1rem;
+}
+.cloud-setting label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--c-ink);
+}
+.cloud-setting input {
+  margin: 0;
+  accent-color: var(--c-accent);
+}
+.cloud-setting .fine {
+  margin-top: 0.25rem;
+}
 .primary {
   padding: 0.6rem 1.25rem;
   background: var(--c-accent);
