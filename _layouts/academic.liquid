@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% capture title %}{% unless page.url == '/' %}{{ page.title }} | {% endunless %}{{ site.first_name }} {{ site.last_name }} (何禹){% endcapture %}
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <meta name="author" content="{{ site.first_name }} {{ site.last_name }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ '/assets/img/prof_pic.jpg' | absolute_url }}">
+    <script>
+      try {
+        const mode = localStorage.getItem('appearance');
+        document.documentElement.classList.toggle('dark', mode ? mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+      } catch {}
+    </script>
+    <link rel="preload" href="{{ '/assets/fonts/tabler-icons.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url | bust_file_cache }}">
+    <script src="{{ '/assets/js/academic.js' | relative_url | bust_file_cache }}" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="brand" href="{{ '/' | relative_url }}">
+          {{- site.first_name }}
+          {{ site.last_name -}}
+        </a>
+        <nav id="navigation" aria-label="Main">
+          <a href="{{ '/' | relative_url }}#bio">Bio</a>
+          <a href="{{ '/' | relative_url }}#research">Research</a>
+          <a
+            href="{{ '/papers/' | relative_url }}"
+            {% if page.url == '/papers/' %}
+              aria-current="page"
+            {% endif %}
+            >Publications</a
+          >
+          <a
+            href="{{ '/' | relative_url }}#news"
+            {% if page.url == '/news/' %}
+              aria-current="page"
+            {% endif %}
+            >News</a
+          >
+          <a
+            href="{{ '/cv/' | relative_url }}"
+            {% if page.url == '/cv/' %}
+              aria-current="page"
+            {% endif %}
+            >CV</a
+          >
+          <a href="{{ '/' | relative_url }}#misc">Misc</a>
+        </nav>
+        <div class="tools">
+          <button type="button" id="search" aria-label="Search" title="Search" aria-haspopup="dialog"><i aria-hidden="true">&#xeb1c;</i></button>
+          <button type="button" id="theme" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+            <i aria-hidden="true" class="moon">&#xeaf8;</i><i aria-hidden="true" class="sun">&#xeb30;</i>
+          </button>
+          <button type="button" id="menu" aria-expanded="false" aria-label="Menu" aria-controls="navigation">
+            <i aria-hidden="true">&#xec42;</i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap" id="main">{{ content }}</main>
+    <footer class="wrap">
+      <span
+        >&copy; {{ site.time | date: '%Y' }}
+        {{ site.first_name }}
+        {{ site.last_name -}}
+      </span>
+      <a href="https://github.com/MarcusYF/academic-homepage-template">Design by Fan Yao</a>
+      <a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><i aria-hidden="true">&#xea25;</i></a>
+    </footer>
+    <dialog id="finder" aria-label="Search site" data-home="{{ '/' | relative_url }}">
+      <form method="dialog">
+        <i aria-hidden="true">&#xeb1c;</i>
+        <input type="search" placeholder="Search research, papers, news, CV" aria-label="Search site" autofocus>
+        <button aria-label="Close search" title="Close search"><i aria-hidden="true">&#xeb55;</i></button>
+      </form>
+      <div id="results" aria-live="polite"></div>
+    </dialog>
+  </body>
+</html>

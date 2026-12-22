@@ -1,7 +1,6 @@
 ---
-layout: page
-title: news
+layout: news
+title: News
 permalink: /news/
+description: Research news, conference presentations, and announcements from Yu He.
 ---
-
-{% include news.liquid %}

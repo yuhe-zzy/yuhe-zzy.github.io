@@ -1,80 +1,124 @@
 ---
-layout: default
+layout: academic
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
+<section class="fy-hero fy-hero-grid" id="bio" data-search="Bio">
+  <div class="fy-hero-portrait">
+    <picture>
+      <source
+        srcset="{{ '/assets/img/prof_pic-480.webp' | relative_url }} 480w, {{ '/assets/img/prof_pic-800.webp' | relative_url }} 800w"
+        sizes="320px"
+        type="image/webp"
+      >
+      <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Yu He" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="fy-hero-main">
+    <h1 class="fy-hero-name">
+      {{ site.first_name }}
+      {{ site.last_name }}
+      <span lang="zh">何禹</span>
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+    <p class="fy-hero-role">
+      {{ page.role }}
+      <span class="fy-hero-sep">&middot;</span> <a href="https://www.northwestern.edu/">Northwestern University</a>
+    </p>
+    <div class="fy-hero-links">
+      <a data-tip="GitHub" aria-label="GitHub" href="https://github.com/{{ site.data.socials.github_username }}"
+        ><i class="logo" aria-hidden="true">&#xf09b;</i></a
+      >
+      <a
+        data-tip="Google Scholar"
+        aria-label="Google Scholar"
+        href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en"
+        ><i class="logo" aria-hidden="true">&#xe63b;</i></a
+      >
+      <a data-tip="ORCID" aria-label="ORCID" href="https://orcid.org/{{ site.data.socials.orcid_id }}"
+        ><i class="logo" aria-hidden="true">&#xf8d2;</i></a
+      >
+      <a data-tip="Email" aria-label="Email" href="mailto:{{ site.email }}"><i aria-hidden="true">&#xea2b;</i></a>
+      <a
+        data-tip="{{ page.office }}"
+        aria-label="{{ page.office }}"
+        href="https://www.google.com/maps/search/?api=1&amp;query=2233+Tech+Drive+Evanston+IL"
+        ><i aria-hidden="true">&#xeae8;</i></a
+      >
+    </div>
+    <div class="fy-hero-bio">{{ content }}</div>
+    <div class="fy-hero-interests">
+      <h2 class="s-kicker">Research Interests</h2>
+      <ul>
+        {% for area in site.data.research %}
+          <li>
+            <a href="#{{ area.id }}">{{ area.topic }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <p class="fy-hero-note">
+      <i aria-hidden="true">&#xeae5;</i><a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </p>
+  </div>
+</section>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
+<section class="section" id="research">
+  <h2><i aria-hidden="true">&#xea51;</i>Research</h2>
+  <div>
+    <p class="lead">Whose preferences does a language model learn?</p>
+    {% include alignment.liquid %}
+    <ol class="fy-questions">
+      {% for area in site.data.research %}
+        <li class="fy-question" id="{{ area.id }}" data-search="{{ area.topic }}">
+          <span class="fy-question-num" aria-hidden="true">{{ forloop.index }}</span>
+          <div>
+            <h3 class="fy-question-kicker">{{ area.topic }}</h3>
+            <p class="fy-question-title">{{ area.question }}</p>
+            <p class="answer">{{ area.description }}</p>
+            <ul class="fy-paper-chips">
+              {% for paper in area.papers %}
+                <li>
+                  <a class="fy-paper-chip" href="{{ '/papers/' | relative_url }}#{{ paper.key }}">
+                    {{- paper.label }}
+                    <span class="fy-paper-chip-year">{{ paper.year }}</span></a
+                  >
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="publications">
+  <h2><i aria-hidden="true">&#xeff2;</i>Selected Publications</h2>
+  <div>
+    {% include selected_papers.liquid %}
+    <a class="more" href="{{ '/papers/' | relative_url }}">All publications <i aria-hidden="true">&#xea1f;</i></a>
+  </div>
+</section>
+
+<section class="section" id="news">
+  <h2><i aria-hidden="true">&#xeafd;</i>News</h2>
+  <div>
+    {% include news.liquid %}
+    {% if site.news.size > page.news_limit %}
+      <a class="more" href="{{ '/news/' | relative_url }}">All news <i aria-hidden="true">&#xea1f;</i></a>
     {% endif %}
+  </div>
+</section>
 
-    <div class="clearfix">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
+<section class="section" id="misc" data-search="Beyond research">
+  <h2><i aria-hidden="true">&#xea54;</i>Misc</h2>
+  <div class="prose">
+    <p>
+      Before Northwestern, I studied computer science at City University of Hong Kong, where I worked with
+      <a href="{{ site.data.coauthors.lam.first.url }}">Alexander Lam</a> and <a href="{{ site.data.coauthors.li.first.url }}">Minming Li</a>. I spent
+      my final undergraduate year working with <a href="{{ site.data.coauthors.xu.first.url }}">Haifeng Xu</a> and
+      <a href="{{ site.data.coauthors.yao.first.url }}">Fan Yao</a> at the University of Chicago.
+    </p>
+    {% assign misc = site.data.cv | where: 'title', 'Misc' | first %}
+    <p>{{ misc.contents.first }}</p>
+    <a class="more" href="{{ '/cv/' | relative_url }}">Curriculum vitae <i aria-hidden="true">&#xea1f;</i></a>
+  </div>
+</section>

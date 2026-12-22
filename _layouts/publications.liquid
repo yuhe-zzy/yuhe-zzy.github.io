@@ -1,0 +1,24 @@
+---
+layout: academic
+---
+<div class="page-intro">
+  <h1>{{ page.title }}</h1>
+  <p>
+    <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en"
+      >Google Scholar <i aria-hidden="true">&#xea24;</i></a
+    >
+  </p>
+  <p>(αβ) indicates alphabetical author order. * indicates equal contribution.</p>
+</div>
+<section class="section" id="working-papers">
+  <h2><i aria-hidden="true">&#xeaa2;</i>Working Papers</h2>
+  <div class="publications">
+    {% bibliography --query @*[howpublished=preprint]* %}
+  </div>
+</section>
+<section class="section" id="conference">
+  <h2><i aria-hidden="true">&#xeff2;</i>Conference Papers</h2>
+  <div class="publications">
+    {% bibliography --query @*[howpublished=conference]* %}
+  </div>
+</section>
