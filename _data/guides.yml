@@ -1,0 +1,180 @@
+he2026restoring:
+  slug: majority-dominance
+  label: Majority dominance
+  keywords: "NLHF, Nash learning, preference games, Condorcet winner, Smith set, maximal lotteries"
+  question: Can the answer that wins every head-to-head comparison still get less probability than a rival?
+  summary: "Yes. In regularized Nash learning from human feedback (NLHF), a majority winner can rank below a rival. We show how to repair the preference margins before training so that the learned policy respects majority dominance across groups."
+  mechanism: From votes to a policy
+  steps:
+    - [Compare, People choose between pairs of responses.]
+    - [Aggregate, A margin records how strongly one answer beats another.]
+    - [Regularize, A Nash solver balances these margins against a reference policy.]
+  demo: A narrow win can hide a large gap
+  example: A beats B and C by 0.10. B beats C by 0.80. Vary how often the opponent plays C and split the rest equally between A and B.
+  note: Expected margins against a fixed mixture illustrate the mechanism. These are not equilibrium probabilities.
+  results:
+    - [
+        "What is majority dominance?",
+        "A group dominates another if each of its members beats every member of the other group in pairwise majority votes. A Condorcet winner beats every rival. The Smith set is the smallest nonempty group that beats everyone outside it.",
+      ]
+    - [
+        "Why can NLHF reverse a majority?",
+        "A majority winner can rank below a rival because the regularized equilibrium ranks answers relative to their reference weights by expected margins against the equilibrium mixture. A rival can lose narrowly to the winner but beat other answers by much wider margins. Under a uniform reference even the majority winner can fall behind.",
+      ]
+    - [
+        "How does the least completion work?",
+        "The least completion strengthens cross-group margins just enough for higher groups to dominate lower ones against each opponent. It leaves within-group margins intact, takes cubic time, preserves maximal lotteries, and works with any NLHF solver.",
+      ]
+    - [
+        "What does the repair cost?",
+        "On more than 80,000 reward-model preference matrices, the original policy won at most 50.16% on average against the repaired policy. The repair eliminated all measured reversals. The paper also tests a 7B model on a controlled three-response task.",
+      ]
+  takeaway: A head-to-head win and a high average margin are different guarantees.
+  quiz: Can a response beat every rival head-to-head but rank second under regularized NLHF?
+  options: ["Yes, the other margins matter.", "No, majority winners always rank first."]
+  correct: 0
+  related: chen2026sampling
+chen2026sampling:
+  slug: llm-dynamics
+  label: Sampling dynamics
+  keywords: "LLM alignment, IPO, DPO, preference optimization, sampling, stability, feedback loops"
+  question: If the votes stay the same, can changing which answers get compared change what the model learns?
+  summary: "Sampling changes the scores that drive preference optimization. When models also produce their next training data, repeated updates can settle, cycle, or concentrate on a single answer."
+  mechanism: Training changes the next comparison
+  steps:
+    - [Sample, Draw candidate responses from a mixture of fixed and current policies.]
+    - [Compare, Collect pairwise preferences and update the model relative to a reference.]
+    - [Repeat, The new policy can become part of both the sampler and the next reference.]
+  demo: Who gets compared with whom?
+  example: "Suppose A beats B, B beats C, and C beats A by equal margins. Change A’s share of the comparison pool. B and C split the rest."
+  note: "Illustrative unit margins against the sampling distribution, before converting scores into policy probabilities."
+  results:
+    - [
+        "How does sampling change the ranking?",
+        "In Identity Preference Optimization (IPO), the sampling distribution determines which opponents count most in an answer’s score. No single fixed sampler always ranks a majority winner first. Choosing the sampler to fit the preferences can restore that ranking.",
+      ]
+    - [
+        "What happens to diversity?",
+        "Even if changing the sampler preserves the ranking, concentrating comparisons on leading answers can make the learned policy excessively peaked. The paper analyzes this effect for structured preferences with a few strong answers and many weak ones.",
+      ]
+    - [
+        "Why can training oscillate or collapse?",
+        "When the policy influences future comparisons and the reference, one update changes the next objective. Cyclic preferences can sustain oscillations. Other settings drive entropy toward zero, leaving nearly all probability on one answer.",
+      ]
+    - [
+        "When is iterative alignment stable?",
+        "Keeping the reference anchored, mixing in fixed comparison data, and limiting update strength can guarantee convergence under the paper’s conditions. The paper analyzes IPO and extends key phenomena to Direct Preference Optimization (DPO), with experiments on human preference data.",
+      ]
+  takeaway: The sampler and the reference are both part of the learning rule.
+  quiz: Does preserving the ranking guarantee that the model keeps the same diversity?
+  options: ["Yes, the ranking determines the probabilities.", "No, the probability gaps can grow."]
+  correct: 1
+  related: he2026restoring
+he2026check:
+  slug: fair-clustering
+  label: Fair clustering
+  keywords: "Proportional representation, social choice, clustering, fairness auditing, mPJR, DC-mPJR+"
+  question: Can we check whether a clustering represents large groups without running the clustering algorithm again?
+  summary: "A small average distance to a center can hide a group that gets poor service. We study the computational cost of checking proportional representation in a given clustering and develop a more tractable fairness test."
+  mechanism: Audit an outcome, not just an algorithm
+  steps:
+    - [People, Each point represents someone who needs a nearby center.]
+    - [Centers, An existing algorithm chooses a fixed number of locations.]
+    - [Audit, Look for groups large and cohesive enough to deserve better representation.]
+  demo: A good average can hide a gap
+  example: "Eight residents live at 0 and two live at 10. One center is at 0. Move a second center and compare the average distance with the smaller group’s distance."
+  note: "A distance illustration, not a test of mPJR. Proportional guarantees also depend on coalition size and cohesion."
+  results:
+    - [
+        "What is mPJR?",
+        "Metric proportional justified representation (mPJR) adapts a fairness principle from multiwinner voting to distances. The idea is to protect groups with sufficiently many members who agree on nearby alternatives.",
+      ]
+    - [
+        "Why is verifying fairness hard?",
+        "Even when one can construct a fair clustering efficiently, checking an arbitrary set of centers is a different problem. Verifying mPJR is coNP-complete. A stronger condition, mPJR+, admits polynomial-time construction and verification.",
+      ]
+    - [
+        "How does the faster audit work?",
+        "The general mPJR+ check uses repeated submodular minimization. An alternative is exponential in the number of centers k but quasilinear in the number of data points, which helps when k is small.",
+      ]
+    - [
+        "What is DC-mPJR+?",
+        "DC-mPJR+ checks a restricted family of groups around unselected centers. It admits an O(mn log n + mnk) verification procedure and efficient construction. A gamma-approximation to this condition gives a (gamma + 2)-approximation to mPJR+.",
+      ]
+  takeaway: A useful fairness standard should be practical to check on an existing result.
+  quiz: Does an efficient construction algorithm imply an efficient verifier for every proposed outcome?
+  options: ["Yes, just rerun the algorithm.", "No, construction and verification differ."]
+  correct: 1
+  related: Yu2024aamas
+he2025complexity:
+  slug: tullock-contests
+  label: Tullock contests
+  keywords: "Game theory, contests, equilibrium computation, elasticity, approximation, FPTAS"
+  question: When contestants differ in how effort translates into winning chances, how hard is it to find an equilibrium?
+  summary: "The number of contestants with intermediate returns to effort determines the computational difficulty of finding a pure Nash equilibrium in a heterogeneous Tullock contest."
+  mechanism: Competing for one prize
+  steps:
+    - [Effort, Each contestant pays for effort regardless of who wins.]
+    - [Output, An individual production function converts effort into contest output.]
+    - [Prize, A contestant’s winning probability is their share of total output.]
+  demo: What does doubling effort buy?
+  example: "A spends 2 units and B spends 1. Both have unit productivity. Change A’s elasticity r to see how its output and share respond."
+  note: "Winning shares are computed from fixed efforts. This example does not solve for an equilibrium."
+  results:
+    - [
+        "What is a Tullock contest?",
+        "Players spend costly effort to compete for a prize. Each player’s probability of winning equals their output divided by total output when that total is positive. A pure Nash equilibrium is an effort profile where nobody can gain by changing effort alone.",
+      ]
+    - [
+        "Which contestants determine the difficulty?",
+        "For output proportional to effort raised to the power r, the intermediate range is 1 < r ≤ 2. What matters for complexity is how many contestants are in this range, not simply whether the contest includes increasing returns.",
+      ]
+    - [
+        "When is equilibrium computation efficient?",
+        "For Tullock contests with at most O(log n) intermediate-elasticity contestants, the algorithm decides pure equilibrium existence and, when one exists, finds an approximate equilibrium in time polynomial in n and log(1/epsilon).",
+      ]
+    - [
+        "What happens in the hard regime?",
+        "Beyond the logarithmic regime, deciding whether a pure equilibrium exists is NP-complete in general. The paper also provides a fully polynomial-time approximation scheme (FPTAS) with running time polynomial in n and 1/epsilon.",
+      ]
+  takeaway: Count the contestants in the intermediate elasticity range.
+  quiz: Which elasticity belongs to the intermediate range?
+  options: ["r = 2", "r = 1", "r = 3"]
+  correct: 0
+  related: he2026check
+Yu2024aamas:
+  slug: facility-location
+  label: Facility location
+  keywords: "Mechanism design, strategyproofness, scaling, single-peaked preferences, facility location"
+  question: What if a trip of the same length costs more at one destination than at another?
+  summary: "We study facility location on a line when the chosen site scales everyone’s distance cost. The scaling function affects both where to build and whether people have incentives to misreport their locations."
+  mechanism: From reports to travel costs
+  steps:
+    - [Report, Residents report their locations on a line.]
+    - [Choose, A rule selects the facility site y using these reports.]
+    - [Scale, Each resident pays distance to y times the site-specific factor s(y).]
+  demo: A closer site can cost more
+  example: A resident is at 0. Site A is 2 units away and site B is 5 units away. Change the multiplier at A while the multiplier at B stays at 1.
+  note: "An illustrative comparison of two sites, with cost equal to distance times the local multiplier."
+  results:
+    - [
+        "What are scaling effects?",
+        "At location y a resident at x pays s(y) times the distance between x and y. A sufficiently expensive nearby site can therefore cost more than a farther one. The model allows continuous scaling and studies piecewise linear functions in detail.",
+      ]
+    - [
+        "Which efficiency objectives are studied?",
+        "The total cost sums all residents’ scaled distances. The maximum cost measures the worst burden on any resident. The paper studies how to find optimal locations for both objectives.",
+      ]
+    - [
+        "Why does single-peakedness matter?",
+        "Without scaling, moving away from one’s location increases travel cost. With scaling, a more distant site can become more attractive again. The paper characterizes when the scaling function preserves single-peaked preferences.",
+      ]
+    - [
+        "What is strategyproofness?",
+        "Under a strategyproof rule a person cannot lower their cost by misreporting their location. When preferences remain single-peaked, the paper characterizes continuous anonymous strategyproof rules and studies their approximation ratios for both objectives.",
+      ]
+  takeaway: The cost of a location depends on what happens at the destination as well as the distance to it.
+  quiz: Site A is 2 units away with a multiplier of 3. Site B is 5 units away with a multiplier of 1. Which is cheaper?
+  options: ["A", "B"]
+  correct: 1
+  related: he2026check

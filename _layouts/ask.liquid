@@ -1,0 +1,39 @@
+---
+layout: academic
+---
+<div class="study-page">
+  <div class="page-intro">
+    <h1><i aria-hidden="true">&#xf6d7;</i> Ask about my research</h1>
+    <p>Yu He’s AI research assistant &middot; <span id="mode">On-device semantic search</span></p>
+  </div>
+  <form id="assistant">
+    <label class="s-kicker" for="scope">Answer from</label>
+    <select id="scope">
+      <option value="">All papers and research</option>
+    </select>
+    <label class="s-kicker" for="question">Your question</label>
+    <textarea id="question" rows="3" maxlength="600" required placeholder="What happens when people disagree about the best answer?"></textarea>
+    <div class="actions">
+      <button class="primary" type="submit"><i aria-hidden="true">&#xeb1e;</i> Ask</button>
+      <button class="text-action" type="button" id="forget">Clear conversation</button>
+    </div>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="thread" aria-live="polite"></div>
+  <div id="prompts"></div>
+  <p class="fine">
+    Questions stay in this browser. Replies use paper summaries and research notes, and can be incomplete. Verify claims in the linked papers.
+  </p>
+  <div class="share">
+    <a href="{{ '/explore/' | relative_url }}"><i aria-hidden="true">&#xeb17;</i> Reading route</a>
+    <a href="{{ '/explore/' | relative_url }}#challenges"><i aria-hidden="true">&#xea51;</i> Learning challenges</a>
+    <a href="#notebook"><i aria-hidden="true">&#xeb96;</i> Notebook</a>
+    <a href="mailto:{{ site.email }}"><i aria-hidden="true">&#xeae5;</i> Email Yu</a>
+  </div>
+  <section id="notebook">
+    <h2>Curiosity notebook</h2>
+    <p class="fine">Saved on this device only.</p>
+    <div id="notes"></div>
+    <button class="text-action" id="download" type="button"><i aria-hidden="true">&#xea96;</i> Download notes</button>
+  </section>
+</div>

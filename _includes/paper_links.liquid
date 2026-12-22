@@ -1,0 +1,21 @@
+<div class="fy-pub-links">
+  {% if study %}
+    <a class="intro-link" href="{{ study.intro | relative_url }}"><i aria-hidden="true">&#xeb70;</i> Visual intro</a>
+    <a href="{{ study.pdf | relative_url }}"><i aria-hidden="true">&#xfb10;</i> PDF</a>
+    <a href="{{ '/ask/' | relative_url }}?paper={{ study.slug }}"><i aria-hidden="true">&#xf98b;</i> Ask about this paper</a>
+  {% elsif entry.pdf %}
+    <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF</a>
+  {% endif %}
+  {% if entry.arxiv -%}
+    <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv <i aria-hidden="true">&#xea24;</i></a>
+  {%- endif %}
+  {% if entry.url contains 'Proceedings' -%}
+    <a href="{{ entry.url }}">Proceedings <i aria-hidden="true">&#xea24;</i></a>
+  {%- endif %}
+  {% if entry.abstract and page.layout != 'paper' %}
+    <details>
+      <summary>Abstract <i aria-hidden="true">&#xea5f;</i></summary>
+      <p>{{ entry.abstract }}</p>
+    </details>
+  {% endif %}
+</div>

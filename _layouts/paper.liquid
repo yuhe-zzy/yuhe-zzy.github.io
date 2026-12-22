@@ -1,0 +1,51 @@
+---
+layout: academic
+---
+{% assign study = page.study %}
+{% assign entry = study %}
+{% assign related = site.data.guides[study.related] %}
+<article class="paper-detail">
+  <a class="back" href="{{ '/papers/' | relative_url }}#{{ study.key }}"><i aria-hidden="true">&#xea19;</i> Publications</a>
+  <h1>{{ study.title }}</h1>
+  {% include authors.liquid %}
+  {% include paper_links.liquid %}
+  <p class="paper-question">{{ study.question }}</p>
+  {% if study.abstract %}
+    <h2>Abstract</h2>
+    <p>{{ study.abstract }}</p>
+  {% else %}
+    <h2>Overview</h2>
+    <p>{{ study.summary }}</p>
+  {% endif %}
+  <h2>Key questions</h2>
+  <div class="key-questions">
+    {% for result in study.results %}
+      <details id="result-{{ forloop.index }}">
+        <summary>
+          {{ result[0] }}
+          <i aria-hidden="true">&#xea5f;</i>
+        </summary>
+        <p>{{ result[1] }}</p>
+      </details>
+    {% endfor %}
+  </div>
+  {% include ask_box.liquid %}
+  <div class="share">
+    <button type="button" class="text-action" id="share-paper"><i aria-hidden="true">&#xea7a;</i> Copy link</button>
+    <a href="{{ '/explore/' | relative_url }}?paper={{ study.slug }}"><i aria-hidden="true">&#xeb17;</i> Reading route</a>
+    <a href="{{ '/ask/' | relative_url }}?paper={{ study.slug }}#notebook"><i aria-hidden="true">&#xeb96;</i> Notebook</a>
+  </div>
+  <aside class="byline">
+    <a href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/prof_pic-480.webp' | relative_url }}" alt="Yu He"></a>
+    <div>
+      <a href="{{ '/' | relative_url }}">Yu He 何禹</a>
+      <p>Ph.D. student in computer science at Northwestern University</p>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </div>
+  </aside>
+  <p class="s-kicker">Read next</p>
+  <a class="more" href="{{ related.path | relative_url }}">
+    {{- related.title }}
+    <i aria-hidden="true">&#xea1f;</i></a
+  >
+</article>

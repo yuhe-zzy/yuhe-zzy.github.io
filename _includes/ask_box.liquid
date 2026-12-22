@@ -1,0 +1,11 @@
+<form class="ask-box" action="{{ '/ask/' | relative_url }}" data-scope="{{ study.slug }}">
+  <i aria-hidden="true">&#xf6d7;</i>
+  <input
+    aria-label="Question for the research assistant"
+    maxlength="600"
+    type="text"
+    autocomplete="off"
+    placeholder="{% if study %}Ask about this paper{% else %}Ask my AI research assistant about my work{% endif %}"
+  >
+  <button title="Ask" aria-label="Ask" type="submit"><i aria-hidden="true">&#xea1f;</i></button>
+</form>

@@ -1,0 +1,126 @@
+{% assign s = page.study %}
+{% assign ask = '/ask/' | relative_url | append: '?paper=' | append: s.slug %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Visual intro:
+      {{ s.title | escape }}
+      | Yu He
+    </title>
+    <meta name="description" content="{{ s.summary | escape }}">
+    <link rel="canonical" href="{{ s.intro | absolute_url }}">
+    <script>
+      try {
+        const preference = localStorage.getItem('appearance');
+        document.documentElement.classList.toggle('dark', preference ? preference === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="{{ '/assets/deck/deck.css' | relative_url | bust_file_cache }}">
+    <script defer src="{{ '/assets/deck/deck.js' | relative_url | bust_file_cache }}"></script>
+    <script defer src="{{ '/assets/deck/examples.js' | relative_url | bust_file_cache }}"></script>
+  </head>
+  <body data-ask="{{ ask }}" data-study="{{ s.slug }}">
+    <header class="dk-bar">
+      <a href="{{ s.path | relative_url }}">&larr; Paper page</a>
+      <span class="dk-paper">{{ s.title }}</span>
+      <a class="dk-ask" href="{{ ask }}">Ask</a>
+      <a href="{{ s.pdf | relative_url }}">PDF &nearr;</a>
+    </header>
+    <main class="dk-deck" aria-label="Visual introduction">
+      <section class="dk-slide" data-ask="{{ s.question | escape }}">
+        <div class="dk-inner">
+          <h1 class="dk-h">{{ s.title }}</h1>
+          <hr class="dk-rule">
+          <p class="dk-sub">{{ s.question }}</p>
+          <p class="dk-meta">
+            {% for author in s.author_array %}
+              {{ author.first }}
+              {{ author.last -}}
+              {%- unless forloop.last %}, {% endunless %}
+            {% endfor %}
+            &middot; {{ s.abbr }}
+            {{ s.year }}
+          </p>
+        </div>
+      </section>
+      <section class="dk-slide" data-label="The setting" data-ask="{{ s.results[0][0] | escape }}">
+        <div class="dk-inner">
+          <h2 class="dk-h">{{ s.mechanism }}</h2>
+          <ol class="sequence">
+            {% for step in s.steps %}
+              <li
+                {% unless forloop.first %}
+                  class="dk-rise" data-step="{{ forloop.index0 }}"
+                {% endunless %}
+              >
+                <b>{{ forloop.index }}</b>
+                <h3>{{ step[0] }}</h3>
+                <p>{{ step[1] }}</p>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </section>
+      <section class="dk-slide" data-label="Interactive example" data-ask="Explain the example: {{ s.demo | escape }}">
+        <div class="dk-inner">
+          <h2 class="dk-h">{{ s.demo }}</h2>
+          <p class="dk-sub">{{ s.example }}</p>
+          <figure class="chart" data-interactive>
+            <div id="bars"></div>
+            <label><span id="parameter"></span><input type="range" id="slider"><output for="slider"></output></label>
+            <figcaption aria-live="polite"></figcaption>
+          </figure>
+          <p class="dk-note">{{ s.note }}</p>
+        </div>
+      </section>
+      <section class="dk-slide" data-label="Results" data-ask="{{ s.results[2][0] | escape }}">
+        <div class="dk-inner">
+          <h2 class="dk-h">What changes?</h2>
+          <ol class="findings">
+            {% for result in s.results offset: 1 %}
+              <li
+                {% unless forloop.first %}
+                  class="dk-rise" data-step="{{ forloop.index0 }}"
+                {% endunless %}
+              >
+                <h3>{{ result[0] }}</h3>
+                <p>{{ result[1] }}</p>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      </section>
+      <section class="dk-slide" data-label="Quick check" data-ask="{{ s.results[1][0] | escape }}">
+        <div class="dk-inner">
+          <h2 class="dk-h">{{ s.quiz }}</h2>
+          <div class="dk-ctl" data-interactive>
+            {% for choice in s.options %}
+              <button class="dk-btn" type="button" data-correct="{% if forloop.index0 == s.correct %}yes{% else %}no{% endif %}">{{ choice }}</button>
+            {% endfor %}
+          </div>
+          <p class="dk-take" id="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="dk-slide" data-label="Takeaway" data-ask="{{ s.results[3][0] | escape }}">
+        <div class="dk-inner">
+          <h2 class="dk-h" id="takeaway">{{ s.takeaway }}</h2>
+          <hr class="dk-rule">
+          <p class="dk-sub">{{ s.summary }}</p>
+          <p class="dk-meta">
+            <a href="{{ s.path | relative_url }}">Paper page</a> &middot; <a href="{{ ask }}">Ask about the paper</a> &middot;
+            <a href="{{ '/explore/' | relative_url }}?paper={{ s.slug }}">Reading route</a>
+          </p>
+        </div>
+      </section>
+    </main>
+    <nav class="dk-nav" aria-label="Slides">
+      <button type="button" data-dk-prev aria-label="Previous">&larr;</button>
+      <span class="dk-dots" aria-hidden="true"></span>
+      <span data-dk-count aria-live="polite"></span>
+      <button type="button" data-dk-next aria-label="Next">&rarr;</button>
+    </nav>
+  </body>
+</html>

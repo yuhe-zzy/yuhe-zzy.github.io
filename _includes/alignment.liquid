@@ -1,18 +1,22 @@
-<figure
-  class="loop"
-  aria-label="A language model samples responses, people compare them, and the model learns from their preferences. Majority preferences can cycle."
->
-  <div class="outgoing">Sampled responses</div>
-  <div class="actor"><i aria-hidden="true">&#xebf2;</i>People<small>Compare answers</small></div>
-  <div class="flow">
-    <svg viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M316 54 C236 -10 84 -10 4 54 M8 42 L4 54 L18 53"/>
-    </svg>
-    <div>Majority cycle<small>A ≻ B, B ≻ C, C ≻ A</small></div>
-    <svg viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M316 54 C236 -10 84 -10 4 54 M8 42 L4 54 L18 53"/>
-    </svg>
+<figure class="map" aria-label="Three ways that individual choices shape collective outcomes">
+  <div class="map-hub"><i aria-hidden="true">&#xee2f;</i>Individual choices</div>
+  <svg viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M300 0 C300 22 100 6 100 44"/><path d="M300 0 V44"/><path d="M300 0 C300 22 500 6 500 44"/>
+  </svg>
+  <div class="map-areas">
+    {% for area in site.data.research %}
+      <a href="#{{ area.id }}">
+        <span class="fy-question-num">{{ forloop.index }}</span>
+        <i aria-hidden="true">{{ area.icon }}</i>
+        <strong>{{ area.topic }}</strong>
+        <small>{{ area.input }}</small>
+        <i aria-hidden="true">&#xea1f;</i>
+        <small>{{ area.output }}</small>
+      </a>
+    {% endfor %}
   </div>
-  <div class="actor"><i aria-hidden="true">&#xef8e;</i>Language model<small>Updates its policy</small></div>
-  <div class="incoming">Pairwise preferences</div>
+  <svg viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M100 0 C100 38 300 22 300 44"/><path d="M300 0 V44"/><path d="M500 0 C500 38 300 22 300 44"/>
+  </svg>
+  <div class="map-hub">Collective outcomes</div>
 </figure>

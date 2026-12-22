@@ -57,13 +57,14 @@ layout: academic
     <p class="fy-hero-note">
       <i aria-hidden="true">&#xeae5;</i><a href="mailto:{{ site.email }}">{{ site.email }}</a>
     </p>
+    {% include ask_box.liquid %}
   </div>
 </section>
 
 <section class="section" id="research">
   <h2><i aria-hidden="true">&#xea51;</i>Research</h2>
   <div>
-    <p class="lead">Whose preferences does a language model learn?</p>
+    <p class="lead">How do individual choices shape collective outcomes?</p>
     {% include alignment.liquid %}
     <ol class="fy-questions">
       {% for area in site.data.research %}
@@ -72,11 +73,11 @@ layout: academic
           <div>
             <h3 class="fy-question-kicker">{{ area.topic }}</h3>
             <p class="fy-question-title">{{ area.question }}</p>
-            <p class="answer">{{ area.description }}</p>
             <ul class="fy-paper-chips">
-              {% for paper in area.papers %}
+              {% for key in area.papers %}
+                {% assign paper = site.data.guides[key] %}
                 <li>
-                  <a class="fy-paper-chip" href="{{ '/papers/' | relative_url }}#{{ paper.key }}">
+                  <a class="fy-paper-chip" href="{{ paper.path | relative_url }}">
                     {{- paper.label }}
                     <span class="fy-paper-chip-year">{{ paper.year }}</span></a
                   >
@@ -87,6 +88,12 @@ layout: academic
         </li>
       {% endfor %}
     </ol>
+    <p class="methods">
+      <span class="s-kicker">Drawing on</span> Social choice theory &middot; Game theory &middot; Learning theory &middot; Algorithms
+    </p>
+    <a class="more" href="{{ '/explore/' | relative_url }}"
+      ><i aria-hidden="true">&#xeb17;</i> Find a reading route through my papers <i aria-hidden="true">&#xea1f;</i></a
+    >
   </div>
 </section>
 

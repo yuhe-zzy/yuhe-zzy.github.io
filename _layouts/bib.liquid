@@ -1,72 +1,24 @@
 ---
 ---
-{% assign target = entry.url %}
-{% if entry.arxiv %}
-  {% assign target = entry.arxiv | prepend: 'https://arxiv.org/abs/' %}
-{% elsif entry.pdf %}
-  {% assign target = entry.pdf | prepend: '/assets/pdf/' | relative_url %}
-{% endif %}
+{% assign study = site.data.guides[entry.key] %}
 <article class="fy-pub" id="{{ entry.key }}" data-search="{{ entry.title | escape }}">
-  <i class="fy-pub-doc" aria-hidden="true">&#xeaa2;</i>
+  {% if study %}
+    <a
+      class="ask-badge"
+      href="{{ '/ask/' | relative_url }}?paper={{ study.slug }}"
+      aria-label="Ask about {{ entry.title | escape }}"
+      title="Ask about this paper"
+    >
+      <i aria-hidden="true">&#xf98b;</i>Ask
+    </a>
+  {% else %}
+    <i class="fy-pub-doc" aria-hidden="true">&#xeaa2;</i>
+  {% endif %}
   <div>
     <h3 class="fy-pub-title">
-      {% if target -%}
-        <a href="{{ target }}">{{ entry.title }}</a>
-      {%- else -%}
-        {{- entry.title -}}
-      {%- endif %}
+      <a href="{{ study.path | default: entry.url | relative_url }}">{{ entry.title }}</a>
     </h3>
-    <p class="fy-pub-authors">
-      {%- if entry.ab -%}
-        <abbr title="Alphabetical author order">(αβ)</abbr>&nbsp;
-      {%- endif -%}
-      {%- for author in entry.author_array -%}
-        {%- unless forloop.first -%}
-          {%- if forloop.length > 2 or forloop.last == false %},{% endif -%}
-          {{- ' ' }}
-          {%- if forloop.last %}and {% endif -%}
-        {%- endunless -%}
-        {%- assign last = author.last | downcase | remove_accents -%}
-        {%- assign profile = null -%}
-        {%- for person in site.data.coauthors[last] -%}
-          {%- if person.firstname contains author.first -%}
-            {%- assign profile = person.url -%}
-            {%- break -%}
-          {%- endif -%}
-        {%- endfor -%}
-        {%- capture name -%}{{ author.first }} {{ author.last }}{%- endcapture -%}
-        {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
-          <strong>{{ name }}</strong>
-        {%- elsif profile -%}
-          <a href="{{ profile }}">{{ name }}</a>
-        {%- else -%}
-          {{ name }}
-        {%- endif -%}
-      {%- endfor -%}
-    </p>
-    <div class="fy-pub-venue">
-      <span class="venue {{ entry.howpublished }}">{{ entry.abbr }}</span>
-      {% if entry.additional_info %}
-        <span class="fy-pub-note">{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}</span>
-      {% else %}
-        <span class="fy-pub-note">{{ entry.year }}</span>
-      {% endif %}
-    </div>
-    <div class="fy-pub-links">
-      {% if entry.arxiv %}
-        <a href="{{ target }}">arXiv <i aria-hidden="true">&#xea24;</i></a>
-      {% endif %}
-      {% if entry.pdf %}
-        <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}"><i aria-hidden="true">&#xfb10;</i> PDF</a>
-      {% elsif entry.url contains 'Proceedings' %}
-        <a href="{{ entry.url }}">Proceedings <i aria-hidden="true">&#xea24;</i></a>
-      {% endif %}
-      {% if entry.abstract %}
-        <details>
-          <summary>Abstract <i aria-hidden="true">&#xea5f;</i></summary>
-          <p>{{ entry.abstract }}</p>
-        </details>
-      {% endif %}
-    </div>
+    {% include authors.liquid %}
+    {% include paper_links.liquid %}
   </div>
 </article>

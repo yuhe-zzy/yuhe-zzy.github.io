@@ -1,0 +1,42 @@
+---
+layout: academic
+---
+<div class="study-page">
+  <div class="page-intro">
+    <h1>Reading route</h1>
+    <p>Explore the connections between learning, collective decisions and strategic behavior.</p>
+  </div>
+  <form id="route">
+    <div class="options">
+      <label
+        >Research interest
+        <select id="interest">
+          {% for area in site.data.research %}
+            <option value="{{ area.papers | join: ',' }}">{{ area.topic }}</option>
+          {% endfor %}
+          <option value="">All research</option>
+        </select>
+      </label>
+      <label
+        >Starting point
+        <select id="start">
+          <option value="">Recommended</option>
+        </select>
+      </label>
+    </div>
+    <fieldset>
+      <legend>Reading pace</legend>
+      <label><input type="radio" name="pace" value="20" checked> 20 minutes</label>
+      <label><input type="radio" name="pace" value="60"> 60 minutes</label>
+    </fieldset>
+  </form>
+  <h2>Your reading route</h2>
+  <ol id="plan" aria-live="polite"></ol>
+  <button class="text-action" id="download"><i aria-hidden="true">&#xea96;</i> Download reading notes</button>
+  <section id="challenges">
+    <h2>Learning challenges</h2>
+    <div id="practice"></div>
+  </section>
+  <h2>Ask about these papers</h2>
+  {% include ask_box.liquid %}
+</div>

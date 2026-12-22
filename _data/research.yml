@@ -1,20 +1,21 @@
 - id: alignment
   topic: LLM Alignment
-  question: What does a language model learn from pairwise comparisons?
-  description: A majority might prefer A to B, B to C, and C to A. I study how sampling and regularization shape which responses the model favors, and how those choices affect the next round of training.
-  papers:
-    - { key: he2026restoring, label: Restoring Majority Dominance, year: 2026 }
-    - { key: chen2026sampling, label: How Sampling Shapes LLM Alignment, year: 2026 }
+  icon: "&#xf59f;"
+  input: Human feedback
+  output: Model behavior
+  question: Whose preferences does a language model learn when people disagree?
+  papers: [he2026restoring, chen2026sampling]
 - id: social-choice
   topic: Computational Social Choice
-  question: How can we tell whether a collective decision is fair?
-  description: Choosing a few locations to serve a whole community can leave some groups poorly served. I study how to check proportional representation in clustering and how to design location rules that encourage truthful reporting.
-  papers:
-    - { key: he2026check, label: "Check, Please", year: 2027 }
-    - { key: Yu2024aamas, label: Facility Location Games, year: 2024 }
+  icon: "&#xebc2;"
+  input: Individual needs
+  output: Collective decisions
+  question: How can a collective decision fairly represent different groups?
+  papers: [he2026check, Yu2024aamas]
 - id: contests
   topic: Contest Theory
+  icon: "&#xeb45;"
+  input: Strategic effort
+  output: Equilibrium
   question: When can we efficiently compute an equilibrium in a Tullock contest?
-  description: Contestants invest effort to win a prize, but the same extra effort can pay off very differently for each of them. I study how these differences affect the difficulty of finding a pure Nash equilibrium.
-  papers:
-    - { key: he2025complexity, label: The Complexity of Tullock Contests, year: 2026 }
+  papers: [he2025complexity]

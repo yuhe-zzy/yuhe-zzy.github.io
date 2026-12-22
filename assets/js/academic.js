@@ -40,6 +40,8 @@ const pages = [
   ["papers/", "Publications"],
   ["news/", "News"],
   ["cv/", "Curriculum vitae"],
+  ["ask/", "Research assistant"],
+  ["explore/", "Reading route"],
 ].map(([path, title]) => ({ url: finder.dataset.home + path, title }));
 
 async function indexPage({ url, title }) {
@@ -68,7 +70,7 @@ async function showSearch() {
   query.focus();
   if (!index && !loading) {
     loading = true;
-    const sources = await Promise.allSettled(pages.map(indexPage));
+    const sources = await Promise.allSettled(pages.slice(0, 4).map(indexPage));
     index = sources.flatMap((source) => (source.status === "fulfilled" ? source.value : []));
     loading = false;
   }
@@ -108,3 +110,30 @@ finder.querySelector("form").addEventListener("submit", (event) => {
 finder.addEventListener("click", (event) => {
   if (event.target === finder || event.target.closest("a")) finder.close();
 });
+
+document.querySelectorAll(".ask-box").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const url = new URL(form.action);
+    if (form.dataset.scope) url.searchParams.set("paper", form.dataset.scope);
+    const question = form.querySelector("input").value.trim();
+    if (question) url.hash = "question=" + encodeURIComponent(question);
+    location.assign(url);
+  });
+});
+document.querySelector("#share-paper")?.addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const link = document.querySelector("link[rel=canonical]").href;
+  try {
+    await navigator.clipboard.writeText(link);
+    button.textContent = "Link copied";
+  } catch {
+    window.prompt("Paper link", link);
+  }
+});
+function revealQuestion() {
+  const detail = document.querySelector(".key-questions details:target");
+  if (detail) detail.open = true;
+}
+window.addEventListener("hashchange", revealQuestion);
+revealQuestion();
