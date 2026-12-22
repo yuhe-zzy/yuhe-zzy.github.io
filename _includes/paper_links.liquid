@@ -1,21 +1,30 @@
 <div class="fy-pub-links">
   {% if study %}
-    <a class="intro-link" href="{{ study.intro | relative_url }}"><i aria-hidden="true">&#xeb70;</i> Visual intro</a>
-    <a href="{{ study.pdf | relative_url }}"><i aria-hidden="true">&#xfb10;</i> PDF</a>
-    <a href="{{ '/ask/' | relative_url }}?paper={{ study.slug }}"><i aria-hidden="true">&#xf98b;</i> Ask about this paper</a>
+    <a class="intro-link" href="{{ study.intro | relative_url }}"><i aria-hidden="true">&#xed46;</i> Visual intro</a>
+    {% if page.layout == 'paper' or entry.pdf or entry.howpublished == 'conference' %}
+      <a href="{{ study.pdf | relative_url }}"><i aria-hidden="true">&#xfb10;</i> PDF</a>
+    {% endif %}
+    <a href="{{ '/ask/' | relative_url }}?paper={{ study.slug }}"><i aria-hidden="true">&#xeb6c;</i> Ask AI</a>
+    {% capture citation -%}
+      {%- for author in study.author_array -%}
+        {{ author.first }} {{ author.last }}{% unless forloop.last %}, {% endunless %}
+      {%- endfor %} ({{ study.year }}). {{ study.title }}. {% if study.howpublished == 'conference' %}{{ study.abbr }}{% else %}Working paper{% endif %}. {{ study.path | absolute_url }}
+    {%- endcapture %}
+    <button
+      type="button"
+      data-citation="{{ citation | strip | escape }}"
+      title="Copy citation"
+      aria-label="Copy citation for {{ study.title | escape }}"
+    >
+      <i aria-hidden="true">&#xea7a;</i> Cite
+    </button>
   {% elsif entry.pdf %}
     <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF</a>
   {% endif %}
   {% if entry.arxiv -%}
-    <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv <i aria-hidden="true">&#xea24;</i></a>
+    <a href="https://arxiv.org/abs/{{ entry.arxiv }}"><i aria-hidden="true">&#xf028;</i> arXiv</a>
   {%- endif %}
   {% if entry.url contains 'Proceedings' -%}
     <a href="{{ entry.url }}">Proceedings <i aria-hidden="true">&#xea24;</i></a>
   {%- endif %}
-  {% if entry.abstract and page.layout != 'paper' %}
-    <details>
-      <summary>Abstract <i aria-hidden="true">&#xea5f;</i></summary>
-      <p>{{ entry.abstract }}</p>
-    </details>
-  {% endif %}
 </div>

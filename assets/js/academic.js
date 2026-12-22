@@ -131,6 +131,22 @@ document.querySelector("#share-paper")?.addEventListener("click", async (event) 
     window.prompt("Paper link", link);
   }
 });
+document.querySelectorAll("[data-citation]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const citation = button.dataset.citation.replace(/\s+/g, " ").trim();
+    try {
+      await navigator.clipboard.writeText(citation);
+      button.querySelector("span")?.remove();
+      const feedback = document.createElement("span");
+      feedback.setAttribute("role", "status");
+      button.append(feedback);
+      feedback.textContent = "Copied";
+      setTimeout(() => feedback.remove(), 1800);
+    } catch {
+      window.prompt("Copy citation", citation);
+    }
+  });
+});
 function revealQuestion() {
   const detail = document.querySelector(".key-questions details:target");
   if (detail) detail.open = true;

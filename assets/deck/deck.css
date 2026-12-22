@@ -24,53 +24,53 @@
 }
 
 :root {
-  --bg: #ffffff;
-  --ink: #222222;
-  --text: #3a3a3a;
-  --muted: #6b6b6b;
-  --faint: #a3a3a3;
-  --line: #d9d9d9;
-  --soft: #f4f4f2;
+  --bg: #fbf9fe;
+  --ink: #25222b;
+  --text: #484450;
+  --muted: #706a7a;
+  --faint: #898095;
+  --line: #dcd4e7;
+  --soft: #f3f0f8;
   /* Actors: keep the same meaning across every deck. */
   --people: #3d6d99; /* users, buyers, learners */
   --creator: #c07338; /* creators, sellers, attackers' targets */
-  --platform: #6b5a9e; /* platforms, mechanisms, designers */
+  --platform: #7b5ca6; /* platforms, mechanisms, designers */
   --good: #5e8a5a; /* welfare, totals, "works" */
   --bad: #b5483c; /* harm, failure, attacks */
   --gold: #b8913a; /* numbering and emphasis */
-  --teal: #3f8a7e; /* an alternative or comparison */
+  --teal: var(--platform); /* an alternative or comparison */
   --people-soft: #e3ebf3;
   --creator-soft: #f5e6db;
-  --platform-soft: #ebe8f3;
+  --platform-soft: #f1ebfb;
   --good-soft: #e5eee3;
   --bad-soft: #f4e1de;
-  --teal-soft: #ddeeea;
+  --teal-soft: var(--platform-soft);
   --serif: "CMU Serif", "Computer Modern Serif", "Latin Modern Roman", Georgia, "Times New Roman", serif;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
 :root.dark {
-  --bg: #131615;
-  --ink: #ecebe7;
-  --text: #d6d4cf;
-  --muted: #a7a5a0;
-  --faint: #6d6b67;
-  --line: #393b39;
-  --soft: #1c201f;
+  --bg: #18161d;
+  --ink: #f5f2fa;
+  --text: #dad5e2;
+  --muted: #b5afc0;
+  --faint: #91899f;
+  --line: #494352;
+  --soft: #26232e;
   --people: #86aedb;
   --creator: #e39a62;
-  --platform: #ab9ce0;
+  --platform: #ceb5f3;
   --good: #94c08c;
   --bad: #e98273;
   --gold: #d9b65e;
-  --teal: #7fc8ba;
+  --teal: var(--platform);
   --people-soft: #1d2a37;
   --creator-soft: #33261d;
-  --platform-soft: #27233a;
+  --platform-soft: #352b46;
   --good-soft: #1f2b1f;
   --bad-soft: #35211e;
-  --teal-soft: #1b2f2b;
+  --teal-soft: var(--platform-soft);
   color-scheme: dark;
 }
 
@@ -206,7 +206,7 @@ h2.dk-h {
   width: 64px;
   height: 2px;
   margin: 1.3rem auto;
-  background: var(--gold);
+  background: var(--platform);
   border: 0;
 }
 .dk-sub {

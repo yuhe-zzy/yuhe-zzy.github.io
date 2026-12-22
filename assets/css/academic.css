@@ -1,34 +1,34 @@
 /* Adapted from Fan Yao's Academic Homepage Template. See /assets/academic-template-LICENSE.txt. */
 :root {
   color-scheme: light;
-  --c-bg: #fbfbf9;
+  --c-bg: #fbf9fe;
   --c-surface: #fff;
-  --c-subtle: #f3f4f1;
-  --c-ink: #141b1a;
-  --c-text: #37433f;
-  --c-muted: #606e69;
-  --c-faint: #899893;
-  --c-line: #e6e9e4;
-  --c-line-strong: #d3d9d3;
-  --c-accent: #1d6b64;
-  --c-accent-soft: #e7f0ec;
+  --c-subtle: #f3f0f8;
+  --c-ink: #25222b;
+  --c-text: #484450;
+  --c-muted: #706a7a;
+  --c-faint: #a69eb2;
+  --c-line: #eae5f0;
+  --c-line-strong: #dcd4e7;
+  --c-accent: #7b5ca6;
+  --c-accent-soft: #f1ebfb;
   --c-warm: #ac522c;
   --c-blue: #2b628f;
   --text-col: 680px;
 }
 html.dark {
   color-scheme: dark;
-  --c-bg: #0f1413;
-  --c-surface: #151c1b;
-  --c-subtle: #1a2221;
-  --c-ink: #edf2f0;
-  --c-text: #c9d3d0;
-  --c-muted: #a3b3ac;
-  --c-faint: #82938d;
-  --c-line: #283735;
-  --c-line-strong: #3f514b;
-  --c-accent: #7fc8ba;
-  --c-accent-soft: #1b3330;
+  --c-bg: #18161d;
+  --c-surface: #201d27;
+  --c-subtle: #26232e;
+  --c-ink: #f5f2fa;
+  --c-text: #dad5e2;
+  --c-muted: #b5afc0;
+  --c-faint: #91899f;
+  --c-line: #34303e;
+  --c-line-strong: #494352;
+  --c-accent: #ceb5f3;
+  --c-accent-soft: #352b46;
   --c-warm: #efab89;
   --c-blue: #96c6ed;
 }
@@ -569,7 +569,7 @@ ol.bibliography {
   margin: 0;
   padding: 0;
 }
-.publications li {
+.publications ol.bibliography > li {
   border-bottom: 1px solid var(--c-line);
 }
 .publications ol:first-of-type li:first-child article {
@@ -578,8 +578,8 @@ ol.bibliography {
 .fy-pub {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
-  gap: 0.8rem;
-  padding: 1.5rem 0;
+  gap: 1.1rem;
+  padding: 1.35rem 0;
 }
 i.fy-pub-doc {
   font-size: 1.4rem;
@@ -613,45 +613,109 @@ i.fy-pub-doc {
   color: var(--c-accent);
 }
 .fy-pub-authors strong {
-  font-weight: 650;
+  font-weight: 640;
 }
 .fy-pub-venue {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem 0.6rem;
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
   margin: 0.6rem 0 0;
 }
-.fy-pub-note {
+.fy-pub-notes {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--c-muted);
   font-size: 0.8rem;
   line-height: 1.45;
 }
+.fy-pub-notes li {
+  position: relative;
+  padding-left: 0.75rem;
+}
+.fy-pub-notes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(0.725em - 1.5px);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--c-faint);
+}
 
 .venue {
-  display: inline-block;
-  border-radius: 5px;
-  background: var(--c-accent-soft);
-  color: var(--c-accent);
-  font-size: 0.76rem;
-  font-weight: 650;
-  padding: 0.12rem 0.48rem;
+  border-radius: 999px;
+  background: var(--c-subtle);
+  color: var(--c-text);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.5;
+  padding: 0.12rem 0.55rem;
 }
 .venue.conference {
-  background: #f7d478;
-  color: #151913;
+  background: var(--c-accent-soft);
+  color: var(--c-accent);
 }
 .fy-pub-links {
   margin-top: 0.7rem;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem 1.1rem;
+  gap: 0.3rem 1.1rem;
   color: var(--c-muted);
-  font-size: 0.83rem;
-  font-weight: 550;
+  font-size: 0.78rem;
+  font-weight: 500;
 }
-.fy-pub-links a,
+.fy-pub-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: inherit;
+  font: inherit;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  white-space: nowrap;
+}
+.fy-pub-links :is(a, button):hover,
+.fy-pub-links .intro-link {
+  color: var(--c-accent);
+  text-decoration: none;
+}
+.fy-pub-links .intro-link {
+  font-weight: 650;
+}
+.fy-pub-links i[aria-hidden] {
+  font-size: 1.08em;
+  opacity: 0.84;
+}
+.fy-pub-links .intro-link i {
+  display: grid;
+  place-items: center;
+  width: 1.24em;
+  height: 1.24em;
+  border: 1px solid;
+  border-radius: 50%;
+  font-size: 0.74em;
+  opacity: 1;
+}
+.fy-pub-links button {
+  position: relative;
+}
+.fy-pub-links button span {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--c-ink);
+  color: var(--c-bg);
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+}
 summary {
   display: inline-flex;
   align-items: center;
@@ -664,9 +728,6 @@ summary::-webkit-details-marker {
 }
 summary:hover {
   color: var(--c-accent);
-}
-.fy-pub-links i {
-  font-size: 1rem;
 }
 details[open] summary i {
   transform: rotate(180deg);
@@ -787,7 +848,7 @@ dialog {
   padding: 0;
 }
 dialog::backdrop {
-  background: rgb(10 28 21 / 42%);
+  background: rgb(30 23 42 / 42%);
 }
 dialog form {
   display: flex;
@@ -976,8 +1037,7 @@ dialog input:focus {
   }
 }
 
-.nav-ask,
-.intro-link {
+.nav-ask {
   font-weight: 650;
   color: var(--c-accent);
 }
@@ -993,7 +1053,7 @@ dialog input:focus {
   border: 1px solid var(--c-line-strong);
   background: var(--c-surface);
   border-radius: 2rem;
-  box-shadow: 0 4px 12px #12362b07;
+  box-shadow: 0 4px 12px #4e2a8407;
   color: var(--c-accent);
 }
 .ask-box:focus-within {
@@ -1119,13 +1179,15 @@ dialog input:focus {
   justify-content: center;
   gap: 0.1rem;
   width: 44px;
-  height: 52px;
+  height: 48px;
+  margin-top: 0.1rem;
   line-height: 1.2;
   color: var(--c-accent);
   background: var(--c-accent-soft);
-  border-radius: 8px;
-  font-size: 0.74rem;
-  font-weight: 620;
+  border-radius: 12px;
+  font-size: 0.63rem;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 .ask-badge:hover {
   color: var(--c-bg);
@@ -1419,7 +1481,7 @@ textarea {
   body {
     --c-ink: #111;
     --c-text: #222;
-    --c-accent: #175e58;
+    --c-accent: #7b5ca6;
     --c-muted: #444;
     background: white;
     color-scheme: light;

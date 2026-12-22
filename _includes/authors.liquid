@@ -1,13 +1,9 @@
 <p class="fy-pub-authors">
-  {%- if entry.ab -%}
+  {%- if entry.ab and page.layout == 'paper' -%}
     <abbr title="Alphabetical author order">(αβ)</abbr>&nbsp;
   {%- endif -%}
   {%- for author in entry.author_array -%}
-    {%- unless forloop.first -%}
-      {%- if forloop.length > 2 or forloop.last == false %},{% endif -%}
-      {{- ' ' }}
-      {%- if forloop.last %}and {% endif -%}
-    {%- endunless -%}
+    {%- unless forloop.first %}, {% endunless -%}
     {%- assign last = author.last | downcase | remove_accents -%}
     {%- assign profile = null -%}
     {%- for person in site.data.coauthors[last] -%}
@@ -27,10 +23,17 @@
   {%- endfor -%}
 </p>
 <div class="fy-pub-venue">
-  <span class="venue {{ entry.howpublished }}">{{ entry.abbr }}</span>
-  {% if entry.additional_info %}
-    <span class="fy-pub-note">{{ entry.additional_info | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+  {% if entry.howpublished == 'conference' %}
+    <span class="venue conference" title="{{ entry.abbr | escape }}">{{ entry.additional_info | default: entry.abbr }}</span>
   {% else %}
-    <span class="fy-pub-note">{{ entry.year }}</span>
+    <span class="venue">Working paper &middot; {{ entry.year }}</span>
+    {% if entry.additional_info %}
+      {% assign notes = entry.additional_info | replace: '<br />', '<br>' | replace: '<br/>', '<br>' | split: '<br>' %}
+      <ul class="fy-pub-notes">
+        {% for note in notes %}
+          <li>{{ note | strip }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   {% endif %}
 </div>
