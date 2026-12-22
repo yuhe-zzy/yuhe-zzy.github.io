@@ -64,30 +64,31 @@ layout: academic
 <section class="section" id="research">
   <h2><i aria-hidden="true">&#xea51;</i>Research</h2>
   <div>
-    <p class="lead">How do individual choices shape collective outcomes?</p>
     {% include alignment.liquid %}
-    <ol class="fy-questions">
-      {% for area in site.data.research %}
-        <li class="fy-question" id="{{ area.id }}" data-search="{{ area.topic }}">
-          <span class="fy-question-num" aria-hidden="true">{{ forloop.index }}</span>
-          <div>
-            <h3 class="fy-question-kicker">{{ area.topic }}</h3>
-            <p class="fy-question-title">{{ area.question }}</p>
-            <ul class="fy-paper-chips">
-              {% for key in area.papers %}
-                {% assign paper = site.data.guides[key] %}
-                <li>
-                  <a class="fy-paper-chip" href="{{ paper.path | relative_url }}">
-                    {{- paper.label }}
-                    <span class="fy-paper-chip-year">{{ paper.year }}</span></a
-                  >
-                </li>
-              {% endfor %}
-            </ul>
-          </div>
-        </li>
-      {% endfor %}
-    </ol>
+    {% for area in site.data.research %}
+      <section class="fy-question" id="{{ area.id }}" data-search="{{ area.topic }}">
+        <h3>
+          {% if area.id == 'contests' %}
+            <i aria-hidden="true">&#xeb45;</i>
+          {% else %}
+            <span class="fy-question-num" aria-hidden="true">{{ forloop.index }}</span>
+          {% endif %}
+          {{ area.topic }}
+        </h3>
+        <p>{{ area.question }}</p>
+        <ul class="fy-paper-chips">
+          {% for key in area.papers %}
+            {% assign paper = site.data.guides[key] %}
+            <li>
+              <a class="fy-paper-chip" href="{{ paper.path | relative_url }}">
+                {{- paper.label }}
+                <span class="fy-paper-chip-year">{{ paper.year }}</span></a
+              >
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
     <p class="methods">
       <span class="s-kicker">Drawing on</span> Social choice theory &middot; Game theory &middot; Learning theory &middot; Algorithms
     </p>
@@ -118,12 +119,6 @@ layout: academic
 <section class="section" id="misc" data-search="Beyond research">
   <h2><i aria-hidden="true">&#xea54;</i>Misc</h2>
   <div class="prose">
-    <p>
-      Before Northwestern, I studied computer science at City University of Hong Kong, where I worked with
-      <a href="{{ site.data.coauthors.lam.first.url }}">Alexander Lam</a> and <a href="{{ site.data.coauthors.li.first.url }}">Minming Li</a>. I spent
-      my final undergraduate year working with <a href="{{ site.data.coauthors.xu.first.url }}">Haifeng Xu</a> and
-      <a href="{{ site.data.coauthors.yao.first.url }}">Fan Yao</a> at the University of Chicago.
-    </p>
     {% assign misc = site.data.cv | where: 'title', 'Misc' | first %}
     <p>{{ misc.contents.first }}</p>
     <a class="more" href="{{ '/cv/' | relative_url }}">Curriculum vitae <i aria-hidden="true">&#xea1f;</i></a>

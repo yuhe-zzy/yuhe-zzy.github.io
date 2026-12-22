@@ -1,21 +1,12 @@
 - id: alignment
   topic: LLM Alignment
-  icon: "&#xf59f;"
-  input: Human feedback
-  output: Model behavior
-  question: Whose preferences does a language model learn when people disagree?
+  question: When does training preserve majority preferences?
   papers: [he2026restoring, chen2026sampling]
 - id: social-choice
   topic: Computational Social Choice
-  icon: "&#xebc2;"
-  input: Individual needs
-  output: Collective decisions
   question: How can a collective decision fairly represent different groups?
   papers: [he2026check, Yu2024aamas]
 - id: contests
   topic: Contest Theory
-  icon: "&#xeb45;"
-  input: Strategic effort
-  output: Equilibrium
   question: When can we efficiently compute an equilibrium in a Tullock contest?
   papers: [he2025complexity]

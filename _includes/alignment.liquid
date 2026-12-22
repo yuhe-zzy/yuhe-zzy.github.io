@@ -1,22 +1,37 @@
-<figure class="map" aria-label="Three ways that individual choices shape collective outcomes">
-  <div class="map-hub"><i aria-hidden="true">&#xee2f;</i>Individual choices</div>
-  <svg viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M300 0 C300 22 100 6 100 44"/><path d="M300 0 V44"/><path d="M300 0 C300 22 500 6 500 44"/>
-  </svg>
+{% assign alignment = site.data.research | where: 'id', 'alignment' | first %}
+{% assign choice = site.data.research | where: 'id', 'social-choice' | first %}
+<figure class="research-map">
+  <figcaption class="lead">I study LLM alignment through the lens of social choice theory.</figcaption>
   <div class="map-areas">
-    {% for area in site.data.research %}
-      <a href="#{{ area.id }}">
-        <span class="fy-question-num">{{ forloop.index }}</span>
-        <i aria-hidden="true">{{ area.icon }}</i>
-        <strong>{{ area.topic }}</strong>
-        <small>{{ area.input }}</small>
-        <i aria-hidden="true">&#xea1f;</i>
-        <small>{{ area.output }}</small>
-      </a>
-    {% endfor %}
+    <a href="#{{ alignment.id }}">
+      <svg viewBox="0 0 120 92" aria-hidden="true">
+        <path d="M8 5h84q6 0 6 6v20q0 6-6 6H23l-12 8v-8H8q-6 0-6-6V11q0-6 6-6Z"/>
+        <path d="M28 49h84q6 0 6 6v20q0 6-6 6h-3v8l-12-8H28q-6 0-6-6V55q0-6 6-6Z"/>
+        <path d="M36 17h49M36 25h32M56 61h46M56 69h35"/>
+        <text x="19" y="26">A</text>
+        <text x="39" y="70">B</text>
+      </svg>
+      <strong>{{ alignment.topic }}</strong>
+    </a>
+    <div
+      class="map-exchange"
+      role="img"
+      aria-label="People vote on pairs of model responses. Voting rules guide how the model learns from those preferences."
+    >
+      <span>Response pairs</span>
+      <span>Voting rules</span>
+    </div>
+    <a href="#{{ choice.id }}">
+      <svg viewBox="0 0 120 92" aria-hidden="true">
+        {% for vote in (1..3) %}
+          <g transform="translate(13,{{ forloop.index0 | times: 31 | plus: 2 }})">
+            <circle cx="11" cy="7" r="5"/>
+            <path d="M1 24v-2q0-6 10-6t10 6v2Z"/>
+            <text x="64" y="19">{% if vote == 2 %}B &#x227B; A{% else %}A &#x227B; B{% endif %}</text>
+          </g>
+        {% endfor %}
+      </svg>
+      <strong>{{ choice.topic }}</strong>
+    </a>
   </div>
-  <svg viewBox="0 0 600 44" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M100 0 C100 38 300 22 300 44"/><path d="M300 0 V44"/><path d="M500 0 C500 38 300 22 300 44"/>
-  </svg>
-  <div class="map-hub">Collective outcomes</div>
 </figure>
