@@ -40,6 +40,18 @@ abbr = {ACM EC},
 howpublished = {conference},
 }
 
+@misc{he2026restoring,
+title = {Restoring Majority Dominance in Regularized Nash Learning from Human Feedback},
+author = {He, Yu and Elkind, Edith},
+year = {2026},
+month = dec,
+abstract = {Nash learning from human feedback (NLHF) solves a Kullback–Leibler (KL)-regularized preference game whose unregularized equilibria, the maximal lotteries, confine all probability to the Smith set. At finite regularization, however, the equilibrium has full support, and the order of its probabilities, which decoding reads, follows expected margins against the equilibrium rather than pairwise majorities. Even on preferences induced by strict rankings, raw NLHF can therefore invert majority dominance: under a uniform reference, it can invert a strict transitive order at every regularization strength and rank a strict Condorcet winner below a rival unless inverse regularization grows logarithmically in the number of candidates and inversely in the winner’s narrowest margin; under any reference, it can rank a Smith-set member below a dominated candidate once regularization is weak. Two candidates keep their order relative to every reference exactly when one payoff row dominates the other coordinatewise. Among payoffs that keep within-block margins and never weaken cross-block majorities, those with this dominance across blocks form a complete lattice whose least element, the least completion, is computable in cubic time and usable with any NLHF solver. Its equilibrium restores majority dominance across blocks at every regularization strength, relative to the reference and absolutely under a uniform one, and keeps the maximal lotteries and the exploitability guarantee of raw NLHF. Because the raw equilibrium is head-to-head optimal within its KL budget, this has a price, which we show is an exact divergence gap; on more than 80,000 reward-model preference matrices it amounts to an average raw win rate of at most 50.16%, while every reversal disappears. A 7B language model fine-tuned on a controlled three-response task learns the completed equilibrium.},
+pdf = {nlhf-alignment.pdf},
+selected = {false},
+abbr = {Working Paper},
+howpublished = {preprint},
+}
+
 @misc{chen2026sampling,
       title={How Sampling Shapes LLM Alignment: From One-Shot Optima to Iterative Dynamics}, 
       author={Chen, Yurong and 
