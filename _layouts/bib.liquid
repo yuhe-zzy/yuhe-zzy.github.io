@@ -100,7 +100,9 @@
         {%- endif -%}
 
         {%- if forloop.length > 1 -%}
-          {% if forloop.first == false %},&nbsp;{% endif %}
+          {% unless forloop.first -%}
+            {%- if author_array_size > 2 %},{% endif %}&nbsp;
+          {%- endunless %}
           {%- if forloop.last and author_array_limit == author_array_size %}and&nbsp;{% endif -%}
         {% endif %}
         {%- if author_is_self -%}
