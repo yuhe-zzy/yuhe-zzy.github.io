@@ -1,12 +1,15 @@
 - id: alignment
   topic: LLM Alignment
-  question: When does training preserve majority preferences?
-  papers: [he2026restoring, chen2026sampling]
+  theme: Learning Dynamics
+  question: How does sampling shape what a language model learns from feedback over time?
+  papers: [chen2026sampling]
 - id: social-choice
   topic: Computational Social Choice
-  question: How can a collective decision fairly represent different groups?
-  papers: [he2026check, Yu2024aamas]
+  theme: Aggregation & Representation
+  question: How can collective decisions reflect individual preferences and fairly represent groups?
+  papers: [he2026restoring, he2026check, Yu2024aamas]
 - id: contests
   topic: Contest Theory
-  question: When can we efficiently compute an equilibrium in a Tullock contest?
+  theme: Incentives & Equilibria
+  question: How do incentives shape effort in contests, and how hard is it to find an equilibrium?
   papers: [he2025complexity]
