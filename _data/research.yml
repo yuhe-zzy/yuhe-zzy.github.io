@@ -2,7 +2,7 @@
   topic: LLM Alignment
   theme: Learning Dynamics
   question: How does sampling shape what a language model learns from feedback over time?
-  papers: [chen2026sampling]
+  papers: [chen2026sampling, he2026restoring]
 - id: social-choice
   topic: Computational Social Choice
   theme: Aggregation & Representation
